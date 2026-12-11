@@ -33,10 +33,16 @@ jobs:
       - name: Lint Helm Chart
         run: |
           helm lint charts/agentshield
+          helm lint charts/agentshield --set engine.auditSecret=ci-placeholder --set daemonset.authToken=ci-placeholder
+
+      - name: Validate values.schema.json is well-formed
+        run: |
+          python3 -m json.tool charts/agentshield/values.schema.json > /dev/null
+          echo "values.schema.json parses OK"
 
       - name: Template & Kubeconform Schema Validation
         run: |
-          helm template agentshield charts/agentshield | kubeconform -strict -ignore-missing-schemas -summary
+          helm template agentshield charts/agentshield --set engine.auditSecret=ci-placeholder --set daemonset.authToken=ci-placeholder | kubeconform -strict -ignore-missing-schemas -summary
 
       - name: Generate CycloneDX SBOM for Chart Manifests
         run: |

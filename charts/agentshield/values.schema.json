@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "replicaCount": { "type": "integer", "minimum": 0 },
+    "image": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "repository": { "type": "string", "minLength": 1 },
+        "pullPolicy": { "type": "string", "enum": ["Always", "IfNotPresent", "Never"] },
+        "tag": { "type": "string" }
+      },
+      "required": ["repository"]
+    },
+    "imagePullSecrets": { "type": "array" },
+    "nameOverride": { "type": "string" },
+    "fullnameOverride": { "type": "string" },
+    "serviceAccount": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "create": { "type": "boolean" },
+        "name": { "type": "string" }
+      }
+    },
+    "podSecurityContext": { "type": "object", "properties": { "runAsNonRoot": { "type": "boolean" }, "runAsUser": { "type": "integer", "minimum": 0 } } },
+    "securityContext": { "type": "object", "additionalProperties": true },
+    "airGapped": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "blockAllPublicInternetEgress": { "type": "boolean" },
+        "allowedCidrs": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "strictMode": { "type": "boolean" },
+        "entropyThreshold": { "type": "number", "minimum": 0, "maximum": 8 },
+        "maskStyle": { "type": "string" },
+        "auditSecret": { "type": "string" }
+      }
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": { "type": { "type": "string" }, "port": { "type": "integer", "minimum": 1, "maximum": 65535 }, "targetPort": { "type": "integer", "minimum": 1, "maximum": 65535 } }
+    },
+    "resources": { "type": "object", "additionalProperties": true },
+    "autoscaling": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "minReplicas": { "type": "integer", "minimum": 0 },
+        "maxReplicas": { "type": "integer", "minimum": 1 },
+        "targetCPUUtilizationPercentage": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "targetMemoryUtilizationPercentage": { "type": "integer", "minimum": 1, "maximum": 100 }
+      }
+    },
+    "podDisruptionBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "minAvailable": { "type": "integer", "minimum": 0 },
+        "maxUnavailable": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "daemonset": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "authToken": { "type": "string" },
+        "maxClients": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "dbshield": { "type": "object", "additionalProperties": true, "properties": { "enabled": { "type": "boolean" }, "replicaCount": { "type": "integer", "minimum": 0 } } },
+    "skillprism": { "type": "object", "additionalProperties": true, "properties": { "enabled": { "type": "boolean" }, "replicaCount": { "type": "integer", "minimum": 0 } } }
+  }
+}

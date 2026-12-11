@@ -43,7 +43,9 @@ engine:
   strictMode: true
   entropyThreshold: 4.5
   maskStyle: "token"
-  auditSecret: "enterprise-salt-change-in-production"
+  # Must be supplied per environment (empty = fail closed at render time
+  # when strictMode is on; see templates/deployment.yaml guard).
+  auditSecret: ""
 
 # SIEM & Telemetry Forwarding Endpoints
 siem:
@@ -87,6 +89,10 @@ autoscaling:
   targetCPUUtilizationPercentage: 75
   targetMemoryUtilizationPercentage: 80
 
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
 nodeSelector: {}
 tolerations: []
 affinity: {}
@@ -96,10 +102,11 @@ daemonset:
   enabled: true
   image:
     repository: ghcr.io/ritualdev-lab/agentshield
-    tag: "0.2.1"
+    tag: "0.2.4"
     pullPolicy: IfNotPresent
   hostSocketPath: "/var/run/agentshield.sock"
-  authToken: "sec_ritual_daemon_token_prod_9918"
+  # Supplied per environment; never commit a live token here.
+  authToken: ""
   maxClients: 250
   resources:
     limits:
@@ -115,7 +122,7 @@ dbshield:
   replicaCount: 3
   image:
     repository: ghcr.io/ritualdev-lab/dbshield
-    tag: "0.2.1"
+    tag: "0.2.3"
     pullPolicy: IfNotPresent
   safetyTier: "STRICT"
   raftPeers: "dbshield-0.dbshield,dbshield-1.dbshield,dbshield-2.dbshield"
@@ -133,7 +140,7 @@ skillprism:
   replicaCount: 2
   image:
     repository: ghcr.io/ritualdev-lab/skillprism
-    tag: "0.2.1"
+    tag: "1.2.6"
     pullPolicy: IfNotPresent
   redisUrl: "redis://skillprism-redis.internal.corp:6379"
   resources:

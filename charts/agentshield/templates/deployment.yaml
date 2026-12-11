@@ -1,3 +1,6 @@
+{{- if and .Values.engine.strictMode (not .Values.engine.auditSecret) }}
+{{- fail "engine.auditSecret is required when engine.strictMode=true; set it per-environment (never commit a live value to values.yaml)" }}
+{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
