@@ -1,0 +1,35 @@
+# Single-Tenant Dedicated VPC Override for Enterprise Managed Cloud
+# Combines AgentShield daemonset, HA DBShield SQL proxy, SkillPrism Redis, and strict VPC egress isolation.
+
+replicaCount: 2
+
+airGapped:
+  enabled: true
+  blockAllPublicInternetEgress: true
+  allowedCidrs:
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+
+engine:
+  strictMode: true
+  entropyThreshold: 4.5
+  maskStyle: "token"
+
+daemonset:
+  enabled: true
+  maxClients: 500
+
+dbshield:
+  enabled: true
+  replicaCount: 3
+  safetyTier: "STRICT"
+
+skillprism:
+  enabled: true
+  replicaCount: 2
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
